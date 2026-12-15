@@ -1,1 +1,1178 @@
 
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 11 VCE Biology — Unit 1 AOS 1 Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#0b2a4a;--deep:#071d34;--gold:#f2b632;--pink:#ff5d8f;--teal:#27c4b4;--ok:#16a34a;--bad:#dc2626;
+  --bg:light-dark(#f5f7fb,#0a1626);
+  --card:light-dark(#ffffff,#11243b);
+  --ink:light-dark(#0b2a4a,#e8eef6);
+  --soft:light-dark(#4a5d75,#a9b8cb);
+  --line:light-dark(#dbe3ee,#1f3654);
+  --subcard:light-dark(#f3f6fb,#0d1e33);
+  --note:light-dark(#fff6dd,#2a2410);
+  --solbg:light-dark(#eefaf3,#0d291b);
+  --solline:light-dark(#86efac,#1f5135);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+header{background:var(--navy);color:#fff;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;min-height:420px;padding:34px 20px 26px}
+.kick{color:var(--gold);font-weight:600;margin:0 0 6px;font-size:15px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.04;margin:0 0 12px;font-weight:800}
+.lead{font-size:17.5px;max-width:34em;color:#d6e2f0;margin:0 0 20px}
+.steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:center;background:#ffffff12;border-radius:12px;padding:10px 14px;font-size:15px}
+.steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:14px}
+#helix{width:100%;height:380px;display:block}
+
+/* Sticky Search & Filter Bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-top:1px solid #ffffff1a;box-shadow:0 4px 16px #00000024}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar input{flex:1 1 220px;font:inherit;font-size:15px;padding:10px 14px;border-radius:10px;border:0;background:#ffffff1a;color:#fff;min-height:44px}
+.bar input::placeholder{color:#b9c8da}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:42px;padding:0 15px;border-radius:21px;border:1px solid #ffffff40;background:transparent;color:#fff;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+.chip:hover{background:#ffffff18}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+main{padding:26px 0 60px}
+h2{font-size:28px;line-height:1.15;margin:28px 0 14px}
+.week h2 span{color:var(--soft);font-weight:400;font-size:17px;margin-left:8px}
+
+/* Progress Card (#mine) */
+#mine{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:16px 20px;margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.prog-meta h2{margin:0 0 4px;font-size:21px}
+.prog-meta p{margin:0;color:var(--soft);font-size:14.5px}
+.prog-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prog-track{width:170px;height:10px;border-radius:99px;background:var(--subcard);overflow:hidden;border:1px solid var(--line)}
+.prog-fill{height:100%;width:0%;background:var(--gold);transition:width .3s ease}
+
+/* Lesson Cards Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(265px,100%),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0b2a4a22}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.num{font-size:38px;font-weight:800;line-height:1;color:var(--gold)}
+.done-pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--solbg);color:var(--ok);border:1px solid var(--solline)}
+.card h3{margin:0;font-size:18px;line-height:1.28}
+.card p{margin:0;color:var(--soft);font-size:14px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tag{font-size:12.5px;padding:3px 10px;border-radius:12px;background:var(--subcard);color:var(--soft)}
+.tag.prac{background:var(--note);color:var(--ink)}
+.empty{color:var(--soft)}
+
+/* Lesson Detail View */
+[hidden]{display:none !important}
+.back{min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.lhead{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;margin:18px 0 8px;flex-wrap:wrap}
+.lhead-left{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.lhead .num{font-size:66px}
+.lhead h2{margin:0;font-size:clamp(26px,4vw,40px)}
+.lb{font-size:16.5px;max-width:52em;color:var(--soft);margin:8px 0 18px}
+.deck-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:20px}
+.deck-code{background:var(--subcard);padding:4px 10px;border-radius:8px;font-size:13.5px;font-family:ui-monospace,monospace}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:24px;margin-top:10px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.box h3{margin:0 0 10px;font-size:18px}
+.sc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sc-list label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.sc-list input{margin-top:4px;width:17px;height:17px;accent-color:var(--gold);flex:none}
+.cgrid{display:grid;gap:12px}
+.cblock{background:var(--subcard);border-radius:12px;padding:12px 14px}
+.cblock h4{margin:0 0 6px;font-size:15.5px;color:var(--ink)}
+.cblock ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--soft)}
+.cblock li{margin-bottom:4px}
+.cblock strong{color:var(--ink)}
+
+/* Video & Resource Cards */
+.vid{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.vid a{display:flex;gap:14px;align-items:center;text-decoration:none}
+.play{flex:none;width:52px;height:52px;border-radius:14px;background:#e62117;display:grid;place-items:center}
+.play svg{width:22px;height:22px;fill:#fff}
+.vid h4{margin:0;font-size:16.5px;line-height:1.3}
+.vid small{color:var(--soft);font-size:13.5px}
+.qs{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px}
+.qs li{background:var(--subcard);border-radius:10px;padding:8px 12px}
+.qs details summary{cursor:pointer;color:var(--soft);font-size:13.5px;margin-top:2px}
+.qs details[open] summary{color:var(--teal)}
+
+.site{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:14px 16px;margin-bottom:12px;text-decoration:none;width:100%;text-align:left}
+.site h4{margin:0;font-size:16px}
+.site p{margin:3px 0 0;color:var(--soft);font-size:14px}
+.site span{font-size:12.5px;color:var(--teal);font-weight:600}
+.note{background:var(--note);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-bottom:14px}
+
+details.sol{background:var(--solbg);border:1px solid var(--solline);border-radius:12px;padding:10px 14px;margin-top:12px}
+details.sol summary{cursor:pointer;font-weight:600;color:var(--ok);font-size:14.5px}
+details.sol ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+details.sol li{margin-bottom:4px}
+
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.pn button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+
+/* Buttons */
+.btn{min-height:42px;padding:0 18px;border-radius:21px;border:0;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14.5px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.mini-btn{padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}
+.mini-btn:hover{border-color:var(--gold)}
+.mini-btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mini-btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+/* Labs & Quiz Grids */
+.labs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:18px}
+.lab-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lab-card.full{grid-column:1/-1}
+.lab-card h3{margin:0 0 6px;font-size:19px}
+.lab-desc{margin:0 0 14px;color:var(--soft);font-size:14px}
+.sim-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.sim-out{background:var(--subcard);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.sorter-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;background:var(--subcard);border-radius:10px;margin-bottom:8px;font-size:14px}
+.vocab-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.vocab-btn{width:100%;text-align:left;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:6px;font-size:13.5px}
+.vocab-btn.selected{border-color:var(--teal);background:light-dark(#e6faf8,#103338)}
+.vocab-btn.matched{border-color:var(--ok);background:var(--solbg);opacity:.82;cursor:default}
+
+.quiz-q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.quiz-q h4{margin:6px 0 12px;font-size:16px}
+.qopt{display:block;width:100%;text-align:left;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--subcard);color:var(--ink);margin-bottom:7px;font-size:14.5px}
+.qopt:hover:not(:disabled){border-color:var(--gold)}
+.qopt.chosen-ok{background:var(--solbg);border-color:var(--ok);font-weight:600}
+.qopt.chosen-bad{background:light-dark(#fee2e2,#3b1518);border-color:var(--bad)}
+.qexp{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--solbg);font-size:14px}
+
+/* Modal */
+.modal-back{position:fixed;inset:0;background:#071d34cc;display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-back.open{display:flex}
+.modal{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;max-width:680px;width:100%;max-height:86vh;overflow-y:auto;padding:22px}
+.link-row{display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:center;margin-bottom:8px;font-size:13.5px}
+.link-row input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px}
+
+footer{background:var(--navy);color:#c9d6e6;padding:22px 0;font-size:14px}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  #helix{height:210px;order:-1}
+  .cols{grid-template-columns:1fr}
+  .vocab-grid,.link-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="kick">Sandringham College · Year 11 VCE Biology</p>
+      <h1>Unit 1 AOS 1 hub</h1>
+      <p class="lead">How do cells function? Pick a lesson to catch up or revise for your ALT:</p>
+      <ol class="steps">
+        <li><b>1</b>Read the core notes and tick off your success criteria.</li>
+        <li><b>2</b>Watch the short lesson videos and answer the watch-for questions.</li>
+        <li><b>3</b>Try the interactive labs, then complete your Edrolo &amp; logbook tasks.</li>
+        <li><b>4</b>Test yourself with the 25-question VCE practice quiz.</li>
+      </ol>
+    </div>
+    <svg id="helix" role="img" aria-label="A spinning DNA double helix"></svg>
+  </div>
+
+  <nav class="bar" aria-label="Find a lesson or tool">
+    <div class="wrap">
+      <input id="q" type="search" placeholder="Search: osmosis, mitosis, p53, iPSCs…" aria-label="Search lessons">
+      <div class="chips" id="navChips">
+        <button class="chip" data-mode="all" aria-pressed="true">All lessons</button>
+        <button class="chip" data-mode="partA" aria-pressed="false">Part A (L1–10)</button>
+        <button class="chip" data-mode="partB" aria-pressed="false">Part B (L11–18)</button>
+        <button class="chip" data-mode="prac" aria-pressed="false">Practicals</button>
+        <button class="chip" data-mode="labs" aria-pressed="false">🔬 Labs (7)</button>
+        <button class="chip" data-mode="quiz" aria-pressed="false">✅ Quiz (25)</button>
+        <button class="chip" id="pptxBtn" aria-pressed="false">📎 PPTX links</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="mine" aria-labelledby="mineh">
+    <div class="prog-meta">
+      <h2 id="mineh">My Unit 1 AOS 1 progress</h2>
+      <p id="progText">Saved automatically on this device across lessons, videos and the practice quiz.</p>
+    </div>
+    <div class="prog-right">
+      <strong id="progPct" style="font-size:20px;color:var(--gold)">0%</strong>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </section>
+
+  <section id="home"></section>
+  <section id="lesson" hidden></section>
+  <section id="labs" hidden></section>
+  <section id="quizview" hidden></section>
+</main>
+
+<div class="modal-back" id="linksModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0;font-size:21px">📎 Attach class PowerPoint (.pptx) links</h2>
+      <button class="mini-btn" onclick="closeLinksModal()">✕ Close</button>
+    </div>
+    <p style="font-size:14px;color:var(--soft);margin:0 0 14px">
+      Paste OneDrive, SharePoint, or Google Drive sharing links for each deck. Saved locally in your browser.
+    </p>
+    <div id="linksForm"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px">
+      <button class="btn ghost" onclick="closeLinksModal()">Cancel</button>
+      <button class="btn" onclick="savePptxLinks()">Save links</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">Sandringham College · Year 11 VCE Biology (Unit 1 AOS 1: <em>How Do Cells Function?</em>) · Videos and virtual labs open in a new tab.</div>
+</footer>
+
+<script>
+const LESSONS = [
+  {
+    id: 1, num: "01", part: "A", prac: false, dur: "Single · 50 min",
+    deck: "Lesson 01 - Headstart Recap.pptx",
+    title: "Headstart Recap: Cells, Size, Microscopes & Organelles",
+    sd: "Prokaryotic vs eukaryotic cells; SA:V ratio and the need for organelles.",
+    li: "To recall the key ideas from Headstart: cells, cell size, microscopes and organelles.",
+    sc: [
+      "Compare prokaryotic and eukaryotic cells",
+      "Calculate and explain surface area to volume ratio (SA:V)",
+      "Compare light and electron microscopes (TEM vs SEM)",
+      "Name organelles and state their functions"
+    ],
+    concepts: [
+      { h: "Prokaryotes vs Eukaryotes", b: ["<strong>Prokaryotes</strong> (bacteria, archaea): 1–10 µm, circular chromosome in nucleoid + plasmids, 70S ribosomes, no membrane-bound organelles.", "<strong>Eukaryotes</strong>: 10–100 µm, linear DNA inside a nuclear membrane, 80S ribosomes, membrane-bound organelles."] },
+      { h: "SA:V Ratio & Microscopes", b: ["1 cm cube = <strong>6:1</strong>; 2 cm = <strong>3:1</strong>; 3 cm = <strong>2:1</strong>. Larger cells have lower SA:V, slowing diffusion per unit volume.", "<strong>Light</strong> (×1500, living cells) vs <strong>TEM</strong> (2D internal ultrastructure) vs <strong>SEM</strong> (3D metal-coated surface)."] }
+    ],
+    activities: ["Draw plant vs animal cells and a labelled prokaryote on mini-whiteboards.", "Headstart 12-Term Match-Up & 3-2-1 Exit Ticket."],
+    sols: ["<strong>4 cm cube SA:V:</strong> SA = 96 cm², V = 64 cm³ → <strong>1.5:1</strong>.", "<strong>Why cells stay small:</strong> Volume rises faster than surface area so SA:V falls (1); exchange across the membrane cannot meet metabolic needs (1)."],
+    hw: "Edrolo Ch 2: 2A Q1–6, Q13–18 and 2C Q1–7, Q14–18.",
+    vid: "v1",
+    web: [{ u: "#labs", t: "SA:V Cube Simulator (Lab 1)", src: "Built-in Lab", d: "Slide cube size from 1–10 cm to watch SA:V drop." }]
+  },
+  {
+    id: 2, num: "02", part: "A", prac: true, dur: "Double · 140 min",
+    deck: "Lesson 02 - Organelles at Work.pptx",
+    title: "Organelles at Work: Mitochondria, Chloroplasts & Specialised Cells",
+    sd: "Structure and specialisation of plant and animal organelles, including chloroplasts and mitochondria.",
+    li: "To explain how mitochondria and chloroplasts are structured for their function, and how organelles allow cells to specialise.",
+    sc: [
+      "Describe the structure of a mitochondrion and a chloroplast",
+      "Write word equations for aerobic respiration and photosynthesis",
+      "Explain how folded internal membranes increase surface area",
+      "Explain why specialised cells contain different numbers of organelles"
+    ],
+    concepts: [
+      { h: "Mitochondria & Chloroplasts", b: ["<strong>Mitochondria:</strong> double membrane; inner folded into <strong>cristae</strong> (↑ SA for ATP); fluid <strong>matrix</strong>. Glucose + O₂ → CO₂ + water + ATP.", "<strong>Chloroplasts:</strong> fluid <strong>stroma</strong>; chlorophyll-packed <strong>thylakoids</strong> stacked into <strong>grana</strong>. CO₂ + water —(light)→ glucose + O₂."] },
+      { h: "Specialised Cells", b: ["<strong>Muscle & sperm:</strong> packed with mitochondria for ATP.", "<strong>Palisade leaf cells:</strong> packed with chloroplasts; <strong>pancreatic cells:</strong> extensive rough ER + Golgi; <strong>mature RBCs:</strong> no nucleus/mitochondria for extra haemoglobin."] }
+    ],
+    activities: ["OLabs Photosynthesis Virtual Lab: test bulb wattage, distance, and light colour (clear, red, green, blue).", "Organelle loop cards & ultrastructure crossword."],
+    sols: ["<strong>Green light:</strong> produces fewest O₂ bubbles because chlorophyll reflects green light.", "<strong>Muscle vs RBC:</strong> muscle cells need abundant ATP from mitochondria; RBCs lose organelles to pack in haemoglobin."],
+    hw: "Edrolo Ch 2: 2B Organelles Q1–6, Q13–17 + Photosynthesis Lab questions.",
+    vid: "v2",
+    web: [{ u: "https://amrita.olabs.edu.in/?sub=79&brch=16&sim=126&cnt=1", t: "OLabs Photosynthesis Simulator", src: "Virtual Lab", d: "Measure Elodea O₂ bubbles under different light colours and intensities." }]
+  },
+  {
+    id: 3, num: "03", part: "A", prac: true, dur: "Double · 140 min",
+    deck: "Lesson 03 - Plasma Membrane.pptx",
+    title: "The Plasma Membrane: Fluid Mosaic Model & Bubble Practical",
+    sd: "Structure and function of the plasma membrane as a semi-permeable boundary.",
+    li: "To understand how the fluid mosaic structure of the plasma membrane controls what enters and leaves a cell.",
+    sc: [
+      "Label phospholipid bilayer, cholesterol, channel, carrier & glycoproteins",
+      "Explain why the membrane is called a 'fluid mosaic'",
+      "Predict whether a substance crosses the bilayer directly",
+      "Explain strengths and limitations of the soap bubble model"
+    ],
+    concepts: [
+      { h: "Fluid Mosaic Model (~7 nm)", b: ["<strong>Fluid:</strong> phospholipids and proteins drift laterally and self-seal. <strong>Mosaic:</strong> diverse proteins embedded in the bilayer.", "<strong>Phospholipids:</strong> hydrophilic phosphate heads face water; hydrophobic fatty acid tails form the interior barrier. <strong>Cholesterol</strong> stabilises fluidity."] },
+      { h: "Permeability Rules", b: ["<strong>Cross directly:</strong> small non-polar (O₂, CO₂) and lipid-soluble (steroids, ethanol).", "<strong>Need proteins:</strong> ions (Na⁺, Cl⁻) and large polar molecules (glucose, amino acids); water uses bilayer + <strong>aquaporins</strong>."] }
+    ],
+    activities: ["Sort 10 substances by transport route.", "Soap Bubble Membrane Practical (wet vs dry pencil, string-loop channel, fusing bubbles)."],
+    sols: ["<strong>Bubble model matches:</strong> soap film = bilayer; string loop = channel protein; fusing bubbles = endo/exocytosis.", "<strong>Limitations:</strong> soap has one tail, lacks proteins/cholesterol, and cannot do active transport."],
+    hw: "Edrolo Ch 3: 3A Q4–8, Q14–17 + Bubble practical analysis.",
+    vid: "v3",
+    web: [{ u: "#labs", t: "Membrane Transport Sorter (Lab 3)", src: "Built-in Lab", d: "Classify 8 molecules by how they cross the membrane." }]
+  },
+  {
+    id: 4, num: "04", part: "A", prac: false, dur: "Single · 50 min",
+    deck: "Lesson 04 - Diffusion and Facilitated Diffusion.pptx",
+    title: "Diffusion & Facilitated Diffusion (Passive Transport)",
+    sd: "Passage of hydrophilic and hydrophobic substances via simple and facilitated diffusion.",
+    li: "To understand how substances move down a concentration gradient by passive transport.",
+    sc: [
+      "Define concentration gradient, passive transport and equilibrium",
+      "Compare simple diffusion and facilitated diffusion",
+      "Distinguish channel proteins from carrier proteins",
+      "Explain factors affecting diffusion rate"
+    ],
+    concepts: [
+      { h: "Passive Transport", b: ["Net movement <strong>down</strong> a concentration gradient (high → low) — <strong>no ATP required</strong>.", "At <strong>equilibrium</strong>, particles still move randomly both ways, with zero net movement."] },
+      { h: "Simple vs Facilitated Diffusion", b: ["<strong>Simple:</strong> O₂, CO₂, steroids pass directly through the bilayer.", "<strong>Facilitated:</strong> polar/charged solutes use <strong>channel proteins</strong> (pores) or <strong>carrier proteins</strong> (bind & change shape; saturate at high concentration)."] }
+    ],
+    activities: ["Whiteboard challenge: 3 ways to speed up diffusion.", "VCAA exam questions on glucose uptake and alveoli."],
+    sols: ["<strong>Why glucose needs a carrier:</strong> It is large and polar (hydrophilic) (1), so it is repelled by the hydrophobic fatty acid core (1)."],
+    hw: "Edrolo Ch 3: 3B Passive transport Q1–6.",
+    vid: "v4",
+    web: [{ u: "#labs", t: "Membrane Transport Sorter (Lab 3)", src: "Built-in Lab", d: "Test passive vs active classification." }]
+  },
+  {
+    id: 5, num: "05", part: "A", prac: true, dur: "Double · 140 min",
+    deck: "Lesson 05 - Osmosis and Tonicity.pptx",
+    title: "Osmosis, Tonicity & Red Onion Epidermis Practical",
+    sd: "Passage of water via osmosis and tonicity effects on plant and animal cells.",
+    li: "To define osmosis and predict how animal and plant cells respond to hypotonic, isotonic and hypertonic solutions.",
+    sc: [
+      "Define osmosis accurately",
+      "Use hypotonic, isotonic and hypertonic correctly",
+      "Predict structural outcomes in animal vs plant cells",
+      "Observe and explain plasmolysis under the microscope"
+    ],
+    concepts: [
+      { h: "Osmosis", b: ["Net passive movement of water across a semi-permeable membrane from <strong>low solute</strong> (high free water) to <strong>high solute</strong> (low free water), via the bilayer and <strong>aquaporins</strong>."] },
+      { h: "Tonicity Outcomes", b: ["<strong>Hypotonic:</strong> water enters → Animal <em>lyses</em>; Plant becomes <strong>turgid</strong>.", "<strong>Isotonic:</strong> no net movement → Animal normal; Plant <strong>flaccid</strong>.", "<strong>Hypertonic:</strong> water leaves → Animal <em>crenated</em>; Plant <strong>plasmolysed</strong>."] }
+    ],
+    activities: ["Real-world scenarios: 0.9% IV saline, slugs + salt, bull sharks in rivers.", "Red onion epidermis microscope practical (distilled water vs 1 M NaCl)."],
+    sols: ["<strong>Red onion in 1 M NaCl (3 marks):</strong> 1 M NaCl is hypertonic (1); water leaves the vacuole/cytoplasm by osmosis (1); the plasma membrane shrinks away from the cell wall (plasmolysis) (1)."],
+    hw: "Edrolo Ch 3: 3B Q7–12 + Red onion practical write-up.",
+    vid: "v5",
+    web: [{ u: "#labs", t: "Osmosis & Tonicity Simulator (Lab 2)", src: "Built-in Lab", d: "Compare RBCs vs plant cells in all 3 tonicities." }]
+  },
+  {
+    id: 6, num: "06", part: "A", prac: false, dur: "Double · 1st Half",
+    deck: "Lesson 06 - Active and Bulk Transport.pptx",
+    title: "Active Transport & Bulk Transport (Endo/Exocytosis)",
+    sd: "Passage of substances against concentration gradients via active transport and bulk transport.",
+    li: "To understand how cells use ATP to pump solutes against a gradient and move large particles in vesicles.",
+    sc: [
+      "Describe active transport and why it requires ATP",
+      "Describe endocytosis (phagocytosis, pinocytosis) and exocytosis",
+      "Compare all 6 types of membrane transport"
+    ],
+    concepts: [
+      { h: "Active Transport", b: ["Moves solutes <strong>against</strong> a concentration gradient (low → high) via protein <strong>pumps</strong> using <strong>ATP</strong> (e.g., Na⁺/K⁺ pump, root hair mineral uptake)."] },
+      { h: "Bulk Transport (ATP + Vesicles)", b: ["<strong>Endocytosis (IN):</strong> membrane pinches inward — <em>phagocytosis</em> (solids, e.g. macrophages) and <em>pinocytosis</em> (liquids).", "<strong>Exocytosis (OUT):</strong> Golgi vesicles fuse with plasma membrane to release hormones/enzymes (e.g. insulin)."] }
+    ],
+    activities: ["Name That Transport (6 scenarios).", "Master Transport Matrix comparing all 6 mechanisms."],
+    sols: ["<strong>Root hair cells & mitochondria:</strong> Active transport of minerals against the gradient requires ATP from aerobic respiration in mitochondria."],
+    hw: "Edrolo Ch 3: 3B Q13–16 (prepare for 3C).",
+    vid: "v6",
+    web: [{ u: "https://www.reed.edu/writing/paper_help/labreport_bad.html", t: "Weak Lab Report Critique", src: "Reed College", d: "Evaluate experimental writing for practical logbooks." }]
+  },
+  {
+    id: 7, num: "07", part: "A", prac: true, dur: "Single · 50 min",
+    deck: "Lesson 07 - Membrane Transport Data and Case Study.pptx",
+    title: "Transport Rate Graphs & Cystic Fibrosis Case Study",
+    sd: "Interpreting transport rate curves and applying facilitated diffusion and osmosis to disease.",
+    li: "To distinguish simple vs facilitated diffusion on graphs and explain cystic fibrosis using Cl⁻ transport and osmosis.",
+    sc: [
+      "Identify simple vs facilitated diffusion on a rate-vs-concentration graph",
+      "Explain carrier protein saturation (plateau)",
+      "Explain the cellular mechanism of cystic fibrosis"
+    ],
+    concepts: [
+      { h: "Rate Graphs", b: ["<strong>Linear graph:</strong> simple diffusion (no protein limit).", "<strong>Plateaus at high concentration:</strong> facilitated diffusion (all carrier/channel proteins are saturated). Neither is affected by ATP blockers."] },
+      { h: "Cystic Fibrosis (CFTR Channel)", b: ["Faulty <strong>CFTR channel</strong> traps Cl⁻ inside airway cells → lower extracellular solute concentration → less water leaves by osmosis → thick, sticky mucus traps bacteria."] }
+    ],
+    activities: ["Substance A vs Substance B data analysis.", "Think–Pair–Share on CFTR modulator/gene therapy."],
+    sols: ["<strong>Why mucus thickens (3 marks):</strong> Fewer Cl⁻ ions leave cells (1), lowering extracellular solute concentration (1), so less water exits by osmosis, dehydrating mucus (1)."],
+    hw: "Edrolo Ch 3: 3C Core Q1–7, Challenge Q13–17.",
+    vid: "v4",
+    web: []
+  },
+  {
+    id: 8, num: "08", part: "A", prac: true, dur: "Double · 140 min",
+    deck: "Lesson 08 - Beetroot Practical.pptx",
+    title: "Beetroot Permeability Practical & Key Science Skills",
+    sd: "Investigating temperature and membrane permeability; variables, errors, accuracy & precision.",
+    li: "To investigate how temperature affects beetroot membrane permeability and evaluate experimental design.",
+    sc: [
+      "Identify IV, DV and controlled variables",
+      "Distinguish accuracy, precision, repeatability, reproducibility and validity",
+      "Distinguish random errors from systematic errors"
+    ],
+    concepts: [
+      { h: "Beetroot Betalain Lab", b: ["Betalain is held inside the vacuole by the <strong>tonoplast</strong> and plasma membrane.", "Above <strong>40–50 °C</strong>, membrane proteins denature and phospholipids gain kinetic energy → pigment leaks out rapidly."] },
+      { h: "Science Skills", b: ["<strong>Accuracy</strong> (true value; colorimeter) vs <strong>Precision</strong> (consistent repeats).", "<strong>Random error</strong> (reduced by repeats) vs <strong>Systematic error</strong> (uncalibrated thermometer/colorimeter)."] }
+    ],
+    activities: ["Incubate 1 cm beetroot cylinders at 0, 20, 40, 60, 80 °C for 15 min and measure absorbance.", "Random vs Systematic error sorting."],
+    sols: ["<strong>Line graph:</strong> appropriate because both temperature (°C) and absorbance are continuous numerical variables."],
+    hw: "Complete full Beetroot Practical Report in your logbook.",
+    vid: "v3",
+    web: [{ u: "https://www.reed.edu/writing/paper_help/labreport_bad.html", t: "Sample Lab Report Critique", src: "Reed College", d: "Check your report against classic lab-writing pitfalls." }]
+  },
+  {
+    id: 9, num: "09", part: "A", prac: false, dur: "Double · 140 min",
+    deck: "Lesson 09 - Revision for ALT Part A.pptx",
+    title: "Revision for ALT Part A: Cellular Structure & Function",
+    sd: "Full consolidation of Part A (Lessons 1–8) and VCAA command words.",
+    li: "To consolidate cellular structure and membrane transport knowledge before ALT Part A.",
+    sc: [
+      "Define all Part A glossary terms",
+      "Apply VCE command words (Identify, Describe, Compare, Explain)",
+      "Self-mark practice ALT responses against a marking guide"
+    ],
+    concepts: [
+      { h: "VCE Command Words", b: ["<strong>Compare:</strong> MUST give both similarities AND differences ('whereas').", "<strong>Explain:</strong> cause AND effect ('because'). Match distinct points to marks."] },
+      { h: "Case Study: 85 °C Extremophile", b: ["2 µm circular DNA, no nucleus → prokaryote; high SA:V for fast diffusion; heat-stable membrane lipids prevent excess fluidity at 85 °C."] }
+    ],
+    activities: ["60-second Fluid Mosaic Model drawing & 4 revision stations.", "25-min timed Practice ALT."],
+    sols: ["<strong>Sulfate uptake against gradient:</strong> Active transport (1) via specific carrier pumps using ATP (1)."],
+    hw: "Edrolo Chapters 2 & 3 Summary Questions + Progress Check 2.",
+    vid: "v1",
+    web: [{ u: "#quiz", t: "Practice Quiz: Part A (Q1–15)", src: "Built-in Quiz", d: "Test yourself on all Part A topics." }]
+  },
+  {
+    id: 10, num: "10", part: "A", prac: false, dur: "Single · 50 min",
+    deck: "Lesson 10 - ALT Part A.pptx",
+    title: "ALT Part A Assessment: Cellular Structure & Function",
+    sd: "Summative Assessment Task (ALT Part A).",
+    li: "To demonstrate mastery of Part A under VCAA-style assessment conditions.",
+    sc: [
+      "Bring permitted materials (pens, pencils, highlighters, ruler, practical logbook)",
+      "Manage 25–30 minutes writing time effectively",
+      "Use precise biological terminology and units"
+    ],
+    concepts: [
+      { h: "Assessment Logistics", b: ["<strong>Writing time:</strong> 25–30 min under silent exam conditions.", "<strong>Allowed:</strong> pens, pencils, highlighters, eraser, ruler, practical logbook. (No blank paper, white-out, or calculators)."] }
+    ],
+    activities: ["ALT Part A Assessment followed by preview of Prokaryotic Binary Fission."],
+    sols: ["Post-ALT green-pen reflection takes place in Lesson 13."],
+    hw: "Review prokaryotic structure (circular chromosome, plasmids, cell wall) for Lesson 11.",
+    vid: "v7",
+    web: []
+  },
+  {
+    id: 11, num: "11", part: "B", prac: false, dur: "Double · 140 min",
+    deck: "Lesson 11 - Binary Fission.pptx",
+    title: "Binary Fission & The Prokaryotic Cell Cycle",
+    sd: "Binary fission in prokaryotic cells.",
+    li: "To understand how prokaryotic cells replicate rapidly by binary fission.",
+    sc: [
+      "Sequence the 4 steps of binary fission",
+      "Calculate bacterial population growth using N = N₀ × 2ⁿ",
+      "Describe the 4 phases of a bacterial growth curve"
+    ],
+    concepts: [
+      { h: "4 Steps of Binary Fission", b: ["1. Circular DNA (and plasmids) replicate. 2. Cell elongates as copies attach to opposite membrane ends.", "3. <strong>Septum</strong> (new membrane + wall) grows inward. 4. Cytokinesis → <strong>2 genetically identical clones</strong> (no nucleus/spindle)."] },
+      { h: "Growth Curve & Antibiotics", b: ["<strong>Lag → Log (exponential) → Stationary (division = death) → Death</strong>.", "Antibiotics target bacterial walls/70S ribosomes; resistant plasmids/mutations survive selection and multiply rapidly."] }
+    ],
+    activities: ["Design a 4–6 question worksheet using LabXchange.", "Big Question paragraph on antibiotic resistance."],
+    sols: ["<strong>4 h with 30 min generation time:</strong> 240 ÷ 30 = 8 generations → 2⁸ = <strong>256 cells</strong>."],
+    hw: "Edrolo Ch 4: 4A Core Q1–7, Challenge Q15–19.",
+    vid: "v7",
+    web: [
+      { u: "#labs", t: "Bacterial Growth Lab (Lab 4)", src: "Built-in Lab", d: "Calculate populations and explore growth phases." },
+      { u: "https://www.labxchange.org/library?q=binary%20fission", t: "LabXchange Binary Fission", src: "LabXchange", d: "Interactive prokaryote replication library." }
+    ]
+  },
+  {
+    id: 12, num: "12", part: "B", prac: true, dur: "Double · 140 min",
+    deck: "Lesson 12 - Cell Cycle and Mitosis.pptx",
+    title: "The Eukaryotic Cell Cycle & Mitosis (PPMAT)",
+    sd: "Eukaryotic cell cycle, sub-phases of mitosis, and cytokinesis in plant and animal cells.",
+    li: "To understand the eukaryotic cell cycle and how mitosis produces two genetically identical daughter cells.",
+    sc: [
+      "Describe G1, S, G2, M and G0 phases",
+      "Sequence and describe Prophase, Prometaphase, Metaphase, Anaphase, Telophase",
+      "Compare cytokinesis in animal (cleavage furrow) vs plant (cell plate) cells",
+      "Estimate mitosis phase durations from onion root tip counts"
+    ],
+    concepts: [
+      { h: "Interphase & DNA Count", b: ["<strong>G1:</strong> growth & organelles (46 chromosomes). <strong>S:</strong> DNA replication → <strong>sister chromatids</strong> joined at centromere (46 chromosomes, 92 chromatids). <strong>G2:</strong> spindle prep. <strong>G0:</strong> non-dividing (neurons)."] },
+      { h: "PPMAT & Cytokinesis", b: ["<strong>P:</strong> condense; <strong>P:</strong> nuclear envelope breaks; <strong>M:</strong> line up at equator; <strong>A:</strong> chromatids pulled apart; <strong>T:</strong> 2 nuclei reform.", "<strong>Cytokinesis:</strong> Animal = actin ring <em>cleavage furrow</em>; Plant = Golgi vesicles form <em>cell plate</em>."] }
+    ],
+    activities: ["Onion Root Tip Microscope Practical at ×400 (count cells per phase).", "Model PPMAT with pipe cleaners / play-dough."],
+    sols: ["<strong>200 cells, 24 h cycle (180 I, 10 P, 5 M, 3 A, 2 T):</strong> Interphase = 21.6 h, Prophase = 72 min, Metaphase = 36 min, Anaphase = 22 min, Telophase = 14 min."],
+    hw: "Edrolo Ch 4: 4B Core Q1–10.",
+    vid: "v8",
+    web: [{ u: "#labs", t: "Mitosis Duration Calculator (Lab 5)", src: "Built-in Lab", d: "Enter your ×400 onion root tip counts." }]
+  },
+  {
+    id: 13, num: "13", part: "B", prac: false, dur: "Single · 50 min",
+    deck: "Lesson 12 - Cell Cycle and Mitosis.pptx",
+    title: "ALT Part A Feedback & Mitosis Consolidation",
+    sd: "Consolidating mitosis stages, chromosome counts, and cytokinesis.",
+    li: "To complete green-pen reflection on ALT Part A and consolidate mitosis and cytokinesis.",
+    sc: [
+      "Complete U1 AOS 1 Part A Reflection Sheet in green pen",
+      "Sequence PPMAT accurately",
+      "Explain why mitosis preserves chromosome number and genetic identity"
+    ],
+    concepts: [
+      { h: "Why Daughter Cells Are Identical", b: ["S-phase replication creates identical sister chromatids; Anaphase separates one copy to each opposite pole so both nuclei receive identical DNA."] }
+    ],
+    activities: ["ALT Part A green-pen reflection (20 min).", "8-question Mitosis True/False & spindle diagram exit ticket."],
+    sols: ["<strong>Why most root-tip cells are in interphase:</strong> Interphase takes ~90% of the cycle for cell growth, organelle synthesis, and DNA replication."],
+    hw: "Edrolo Ch 4: 4B Core Q18–25.",
+    vid: "v8",
+    web: []
+  },
+  {
+    id: 14, num: "14", part: "B", prac: false, dur: "Double · 140 min",
+    deck: "Lesson 14 - Apoptosis.pptx",
+    title: "Apoptosis: Regulated Programmed Cell Death",
+    sd: "Apoptosis as a regulated process of programmed cell death.",
+    li: "To understand how unwanted or damaged cells are removed safely via intrinsic and extrinsic apoptosis.",
+    sc: [
+      "Explain developmental and protective roles of apoptosis",
+      "Compare intrinsic (mitochondrial) and extrinsic (death receptor) pathways",
+      "Sequence caspase activation, shrinkage, blebbing, apoptotic bodies & phagocytosis",
+      "Compare apoptosis and necrosis"
+    ],
+    concepts: [
+      { h: "Intrinsic vs Extrinsic Pathways", b: ["<strong>Intrinsic:</strong> internal DNA damage/stress → mitochondria release <strong>cytochrome c</strong> → activates <strong>caspases</strong>.", "<strong>Extrinsic:</strong> external death ligands (e.g. immune T cells) bind death receptors → activates caspases."] },
+      { h: "Apoptosis vs Necrosis", b: ["<strong>Apoptosis:</strong> ATP-dependent, cell shrinks & <strong>blebs</strong> into sealed <strong>apoptotic bodies</strong> engulfed by phagocytes (<strong>no inflammation</strong>).", "<strong>Necrosis:</strong> accidental injury, cell swells and bursts, spilling contents → inflammation."] }
+    ],
+    activities: ["6-panel Apoptosis Storyboard.", "Too little (cancer, webbed digits) vs too much apoptosis (Alzheimer's/Parkinson's)."],
+    sols: ["<strong>Why no inflammation:</strong> Plasma membrane stays intact as apoptotic bodies until engulfed by phagocytes."],
+    hw: "Edrolo Ch 4: 4C Apoptosis Core Q1–9.",
+    vid: "v9",
+    web: []
+  },
+  {
+    id: 15, num: "15", part: "B", prac: false, dur: "Double · 140 min",
+    deck: "Lesson 15 - Cell Cycle Regulation and Cancer.pptx",
+    title: "Cell Cycle Regulation, Checkpoints & Cancer",
+    sd: "Disruption to cell cycle regulation and malfunctions in apoptosis leading to cancer.",
+    li: "To understand G1/G2/M checkpoints, proto-oncogenes, p53, and how failures lead to cancer.",
+    sc: [
+      "Describe G1, G2 and M (spindle) checkpoints",
+      "Compare proto-oncogenes (oncogenes) and tumour suppressor genes (p53)",
+      "Compare benign and malignant tumours and define metastasis"
+    ],
+    concepts: [
+      { h: "Accelerator vs Brakes", b: ["<strong>Proto-oncogenes:</strong> promote normal division; mutate into <strong>oncogenes</strong> ('stuck accelerator').", "<strong>Tumour suppressors (p53):</strong> pause cycle for DNA repair or trigger apoptosis ('brakes'); loss-of-function removes brakes."] },
+      { h: "Tumours & Cancer Traits", b: ["Uncontrolled division, evade apoptosis, immortal, lose contact inhibition, angiogenesis.", "<strong>Benign</strong> (localised) vs <strong>Malignant</strong> (invades & undergoes <strong>metastasis</strong> via blood/lymph)."] }
+    ],
+    activities: ["Cancer Fact File research in groups (Cancer Council Australia)."],
+    sols: ["<strong>p53 mutation (3 marks):</strong> p53 normally halts G1 on DNA damage (1) or triggers apoptosis (1); if mutated, damaged cells keep dividing and accumulate mutations into a tumour (1)."],
+    hw: "Finish Cancer Fact File research notes.",
+    vid: "v10",
+    web: []
+  },
+  {
+    id: 16, num: "16", part: "B", prac: true, dur: "Single · 50 min",
+    deck: "Lesson 16 - HeLa Case Study.pptx",
+    title: "Case Study: Henrietta Lacks, HeLa Cells & Bioethics",
+    sd: "Cancer biology applied to a real-world bioethical case study (respect & justice).",
+    li: "To apply cancer biology and bioethical concepts to Henrietta Lacks and HeLa cells.",
+    sc: [
+      "Explain how HPV disabling p53 caused immortal HeLa cancer cells",
+      "Evaluate the HeLa case using respect (consent) and justice"
+    ],
+    concepts: [
+      { h: "Biology & Bioethics (1951)", b: ["<strong>Biology:</strong> HPV proteins switched off <strong>p53</strong>, creating immortal rapidly dividing cells used for polio/HPV vaccines.", "<strong>Bioethics:</strong> cells taken without informed consent (violating <strong>respect</strong>); family received no recognition or benefit (violating <strong>justice</strong>)."] }
+    ],
+    activities: ["TED-Ed HeLa video analysis + 9-mark exam case study questions."],
+    sols: ["<strong>Why HeLa cells help research:</strong> Unlimited identical human cells allow repeatable experiments worldwide."],
+    hw: "Edrolo Ch 4: 4C cancer questions Q17–23.",
+    vid: "v11",
+    web: []
+  },
+  {
+    id: 17, num: "17", part: "B", prac: false, dur: "Double · 140 min",
+    deck: "Lesson 17 - Stem Cells.pptx",
+    title: "Stem Cells: Differentiation, Potency & Tissue Renewal",
+    sd: "Stem cell properties (self-renewal, differentiation, totipotency, pluripotency).",
+    li: "To understand stem cell potency and how identical DNA produces specialised cells.",
+    sc: [
+      "Define self-renewal, differentiation and selective gene expression",
+      "Rank totipotent, pluripotent, multipotent and unipotent stem cells",
+      "Compare embryonic, adult and induced pluripotent stem cells (iPSCs)"
+    ],
+    concepts: [
+      { h: "Potency Hierarchy", b: ["<strong>Totipotent:</strong> zygote/early embryo (all body cells + placenta).", "<strong>Pluripotent:</strong> blastocyst inner cell mass (ESCs) & <strong>iPSCs</strong> (all body cells, no placenta).", "<strong>Multipotent:</strong> adult bone marrow/skin (related lineage); <strong>Unipotent:</strong> single type."] },
+      { h: "Gene Expression & Therapy", b: ["Every somatic cell has identical DNA; signals turn specific genes ON/OFF.", "Uses: bone marrow transplants (leukaemia), burns; iPSCs avoid embryo destruction & rejection."] }
+    ],
+    activities: ["Evaluate private stem cell clinic ads for clinical trials vs TGA approval."],
+    sols: ["<strong>Blood vs spinal cord:</strong> Bone marrow has abundant multipotent stem cells; CNS neurons sit in G0 with very few stem cells."],
+    hw: "Edrolo Ch 4: 4D Core Q1–6, Challenge Q13–15.",
+    vid: "v11",
+    web: [{ u: "#labs", t: "Stem Cell & Bioethics Toolkit (Lab 6)", src: "Built-in Lab", d: "Review potency hierarchy and VCE ethics." }]
+  },
+  {
+    id: 18, num: "18", part: "B", prac: false, dur: "Double · 140 min",
+    deck: "Lesson 18 - Stem Cell Bioethics.pptx",
+    title: "Stem Cell Bioethics Debate & Position Writing",
+    sd: "Analyse and evaluate bioethical issues using VCE approaches, ethical concepts, and contextual factors.",
+    li: "To evaluate stem cell research using bioethical approaches, concepts, and legal/social factors.",
+    sc: [
+      "Apply consequences-based, duty/rule-based and virtues-based approaches",
+      "Use integrity, justice, beneficence, non-maleficence and respect",
+      "Consider social, economic, legal and political factors"
+    ],
+    concepts: [
+      { h: "VCE Bioethics Framework", b: ["<strong>Approaches:</strong> Consequences-based, Duty/rule-based, Virtues-based.", "<strong>5 Concepts:</strong> Integrity, Justice, Beneficence, Non-maleficence, Respect.", "<strong>Australian Law:</strong> Excess IVF embryo research requires a licence; cloning & paying for embryos are illegal."] }
+    ],
+    activities: ["4-team structured debate (IVF embryos, rebates, iPSCs).", "Write an 8–10 sentence bioethics position paragraph."],
+    sols: ["<strong>Model Debate:</strong> Beneficence & consequences support licensed excess IVF embryo research; respect/non-maleficence/justice guard consent and safety."],
+    hw: "Finish bioethics paragraph + review glossary & logbook for ALT Part B!",
+    vid: "v11",
+    web: [{ u: "#quiz", t: "Full Practice Quiz (25 Qs)", src: "Built-in Quiz", d: "Complete all Part A & B questions before your ALT." }]
+  }
+];
+
+const VIDEOS = {
+  v1: { id:"Pxujitlv8wc", t:"Prokaryotic vs. Eukaryotic Cells", ch:"Amoeba Sisters", len:"", q:[["Two things ALL cells have in common","Plasma membrane, cytoplasm, ribosomes, DNA"],["Where DNA is in each","Nucleoid (prokaryote) vs nucleus (eukaryote)"]] },
+  v2: { id:"8IlzKri08kk", t:"Introduction to Cells: The Grand Cell Tour", ch:"Amoeba Sisters", len:"", q:[["What mitochondria do","Aerobic cellular respiration to make ATP"],["What chloroplasts do","Photosynthesis in plant leaves and algae"]] },
+  v3: { id:"qBCVVszSkTo", t:"Inside the Cell Membrane", ch:"Amoeba Sisters", len:"", q:[["Hydrophilic vs hydrophobic","Water-loving heads vs water-repelling fatty acid tails"],["What cholesterol does","Stabilises fluidity across temperatures"]] },
+  v4: { id:"Ptmlvtei8hw", t:"Cell Transport (Simple & Facilitated Diffusion)", ch:"Amoeba Sisters", len:"", q:[["Simple vs facilitated diffusion","Direct bilayer passage vs channel/carrier proteins"],["Does passive transport need ATP?","No — moves down the gradient"]] },
+  v5: { id:"SrON0nEEWmo", t:"Osmosis and Water Potential / Tonicity", ch:"Amoeba Sisters", len:"", q:[["Which way water moves","From hypotonic (high free water) to hypertonic (low free water)"],["Plant vs animal in hypotonic","Plant becomes turgid; animal can lyse"]] },
+  v6: { id:"Ptmlvtei8hw", t:"Active & Bulk Transport", ch:"Amoeba Sisters", len:"", q:[["Why active transport needs ATP","Moves solutes against their concentration gradient (low → high)"],["Endocytosis vs exocytosis","Vesicles bringing bulk particles in vs exporting them out"]] },
+  v7: { id:"f-ldPgEfAHI", t:"Binary Fission & Cell Division", ch:"Cognito / Amoeba Sisters", len:"", q:[["First step of binary fission","Circular DNA replicates"],["What splits the bacterial cell","A septum grows inward (no spindle fibres)"]] },
+  v8: { id:"f-ldPgEfAHI", t:"Mitosis: The Amazing Cell Process", ch:"Amoeba Sisters", len:"", q:[["Order of mitosis stages","Prophase → Metaphase → Anaphase → Telophase"],["Cytokinesis difference","Cleavage furrow in animals; cell plate in plants"]] },
+  v9: { id:"QVCjdNxJreE", t:"Apoptosis vs Necrosis & Cell Control", ch:"Amoeba Sisters / FreeMedEducation", len:"", q:[["Role of caspases","Protease enzymes that dismantle cytoskeleton and DNA"],["Why apoptosis has no inflammation","Membrane stays intact as apoptotic bodies until phagocytosed"]] },
+  v10: { id:"QVCjdNxJreE", t:"The Cell Cycle (and Cancer)", ch:"Amoeba Sisters", len:"", q:[["What happens at checkpoints","G1, G2, M verify DNA integrity and readiness"],["Proto-oncogene vs p53","Accelerator vs tumour suppressor brakes"]] },
+  v11: { id:"22lGbAVWhro", t:"The Immortal Cells of Henrietta Lacks & Stem Cells", ch:"TED-Ed", len:"", q:[["Why HeLa cells were immortal","HPV disabled p53 tumour suppressor"],["Ethical issue in 1951","Cells taken without informed consent (respect & justice)"]] }
+};
+
+const SORTER_ITEMS = [
+  { name: "Oxygen (O₂)", ans: "Simple diffusion" },
+  { name: "Glucose into RBCs", ans: "Facilitated diffusion" },
+  { name: "Na⁺ ions down gradient", ans: "Facilitated diffusion" },
+  { name: "Nitrate into root hair (low → high)", ans: "Active transport" },
+  { name: "Water across aquaporins", ans: "Osmosis" },
+  { name: "Testosterone (steroid)", ans: "Simple diffusion" },
+  { name: "Macrophage engulfing bacteria", ans: "Endocytosis" },
+  { name: "Pancreatic cell secreting insulin", ans: "Exocytosis" }
+];
+
+const VOCAB_PAIRS = [
+  { term: "Prokaryote", def: "Single-celled organism with circular DNA in a nucleoid and no membrane-bound organelles" },
+  { term: "Cristae", def: "Folds of the inner mitochondrial membrane increasing surface area for ATP synthesis" },
+  { term: "Thylakoid", def: "Flattened chlorophyll-containing disc inside chloroplasts stacked into grana" },
+  { term: "Fluid Mosaic Model", def: "Mobile phospholipid bilayer with embedded proteins forming a semi-permeable boundary" },
+  { term: "Aquaporin", def: "Channel protein pore allowing rapid passive transport of water molecules" },
+  { term: "Facilitated Diffusion", def: "Passive movement of hydrophilic solutes via channel or carrier proteins" },
+  { term: "Osmosis", def: "Net movement of water across a semi-permeable membrane from low to high solute concentration" },
+  { term: "Plasmolysis", def: "Shrinking of a plant cell membrane away from its cell wall in a hypertonic solution" },
+  { term: "Active Transport", def: "Movement of solutes against a gradient using protein pumps and ATP" },
+  { term: "Exocytosis", def: "Bulk export of molecules when Golgi vesicles fuse with the plasma membrane" },
+  { term: "Binary Fission", def: "Asexual prokaryotic division via DNA replication and septum formation" },
+  { term: "Sister Chromatids", def: "Two identical copies of a replicated chromosome joined at a centromere" },
+  { term: "Cell Plate", def: "Structure formed by fusing Golgi vesicles during plant cell cytokinesis" },
+  { term: "Apoptosis", def: "Regulated, ATP-dependent programmed cell death via caspases without inflammation" },
+  { term: "Necrosis", def: "Accidental cell death from injury where cells swell, burst, and trigger inflammation" },
+  { term: "Proto-oncogene", def: "Normal growth gene; mutates into an oncogene ('accelerator stuck ON')" },
+  { term: "p53 Gene", def: "Tumour suppressor that halts G1 or triggers apoptosis on DNA damage" },
+  { term: "Totipotent", def: "Zygote/early embryo cells able to form all body tissues PLUS the placenta" },
+  { term: "Pluripotent", def: "ESCs/iPSCs able to form all body cell types, excluding the placenta" },
+  { term: "Multipotent", def: "Adult stem cells (e.g. bone marrow) limited to a specific related lineage" }
+];
+
+const QUIZ_QUESTIONS = [
+  { part: "A", q: "1. Which structure is found in BOTH prokaryotic and eukaryotic cells?", opts: ["Nucleus", "Mitochondria", "Ribosomes", "Golgi apparatus"], ans: 2, exp: "All cells require ribosomes to synthesise proteins (70S in prokaryotes, 80S in eukaryotes)." },
+  { part: "A", q: "2. A cubic cell has sides of 3 cm. What is its surface area to volume (SA:V) ratio?", opts: ["6:1", "3:1", "2:1", "1.5:1"], ans: 2, exp: "SA = 54 cm², V = 27 cm³ → SA:V = 2:1." },
+  { part: "A", q: "3. Which microscope produces a 3D image of a metal-coated specimen's surface?", opts: ["Light microscope", "TEM", "SEM", "Fluorescence microscope"], ans: 2, exp: "SEM bounces electrons off a metal-coated surface to generate a 3D topographical image." },
+  { part: "A", q: "4. What is the primary function of cristae inside a mitochondrion?", opts: ["Absorb light energy", "Store starch grains", "Increase surface area for ATP-producing reactions", "Package proteins"], ans: 2, exp: "Folding the inner membrane into cristae maximises surface area for aerobic respiration reactions." },
+  { part: "A", q: "5. Which statement about plant cells is correct?", opts: ["Plant cells have chloroplasts instead of mitochondria", "Plant cells contain both mitochondria and chloroplasts", "Root hair cells are packed with chloroplasts", "Plant cells lack a plasma membrane"], ans: 1, exp: "Plant cells photosynthesise in chloroplasts AND respire in mitochondria." },
+  { part: "A", q: "6. Which membrane component stabilises fluidity across temperatures in animal cells?", opts: ["Glycoprotein", "Aquaporin", "Cholesterol", "Peripheral protein"], ans: 2, exp: "Cholesterol buffers membrane fluidity in both cold and warm temperatures." },
+  { part: "A", q: "7. Which substance has the MOST difficulty diffusing directly through the phospholipid bilayer?", opts: ["Oxygen (O₂)", "Carbon dioxide (CO₂)", "Testosterone", "Glucose (large, polar)"], ans: 3, exp: "Glucose is large and polar/hydrophilic, so it is repelled by the hydrophobic fatty acid core." },
+  { part: "A", q: "8. What is a LIMITATION of the soap bubble membrane model?", opts: ["The soap film is fluid", "The soap film self-seals", "It lacks proteins, cholesterol, and selective permeability", "Two bubbles can fuse"], ans: 2, exp: "Soap bubbles lack embedded transport proteins, cholesterol, and ATP-driven transport." },
+  { part: "A", q: "9. At dynamic equilibrium during diffusion:", opts: ["Particles stop moving", "Net movement goes low to high", "Particles move both ways equally with zero net movement", "ATP is consumed"], ans: 2, exp: "Random motion continues equally in both directions, giving zero net movement." },
+  { part: "A", q: "10. How do carrier proteins differ from channel proteins in facilitated diffusion?", opts: ["Carrier proteins require ATP", "Carrier proteins bind a solute and change shape", "Channel proteins pump against the gradient", "Carrier proteins are non-specific"], ans: 1, exp: "Carrier proteins undergo a conformational shape change when binding specific molecules like glucose." },
+  { part: "A", q: "11. A red blood cell placed in distilled water (hypotonic) will:", opts: ["Become crenated", "Swell and potentially lyse (burst)", "Become plasmolysed", "Stay unchanged"], ans: 1, exp: "Water enters by osmosis; lacking a cell wall, RBCs swell and lyse." },
+  { part: "A", q: "12. A red onion cell placed in 1 M NaCl (hypertonic) becomes:", opts: ["Turgid", "Lysed", "Plasmolysed", "Crenated"], ans: 2, exp: "Water leaves the vacuole by osmosis so the plasma membrane pulls away from the cell wall." },
+  { part: "A", q: "13. Which process uses ATP to move 3 Na⁺ out and 2 K⁺ into a neuron against their gradients?", opts: ["Simple diffusion", "Facilitated diffusion", "Osmosis", "Active transport"], ans: 3, exp: "Moving ions against their concentration gradients requires protein pumps and ATP." },
+  { part: "A", q: "14. In cystic fibrosis, trapped Cl⁻ inside airway cells causes thick mucus because:", opts: ["More water exits by osmosis", "Lower extracellular solute reduces water movement out by osmosis", "Cl⁻ crosses the bilayer directly", "Exocytosis stops"], ans: 1, exp: "Lower extracellular solute means less water follows out by osmosis, leaving mucus dehydrated." },
+  { part: "A", q: "15. Why does beetroot absorbance rise sharply above 40–50 °C?", opts: ["Extra pigment is made", "Heat denatures membrane proteins and disrupts the bilayer", "Repeats reduce systematic error", "Cell walls burst"], ans: 1, exp: "Heat denatures proteins and increases lipid motion, letting betalain leak out." },
+  { part: "B", q: "16. What grows inward at the middle of a dividing bacterium during binary fission?", opts: ["Spindle fibres", "A cell plate", "A septum", "A cleavage furrow"], ans: 2, exp: "A septum (new plasma membrane and cell wall) divides the bacterium into two clones." },
+  { part: "B", q: "17. E. coli divides every 20 minutes. Starting from 1 cell, how many exist after 2 hours?", opts: ["12", "32", "64", "128"], ans: 2, exp: "120 min ÷ 20 min = 6 generations → 2⁶ = 64 cells." },
+  { part: "B", q: "18. When does bacterial division rate equal death rate due to limited nutrients?", opts: ["Lag phase", "Log phase", "Stationary phase", "Death phase"], ans: 2, exp: "During the stationary phase, division and death rates balance." },
+  { part: "B", q: "19. During which phase of the eukaryotic cell cycle is DNA replicated?", opts: ["G1 phase", "S phase", "G2 phase", "Prophase"], ans: 1, exp: "DNA synthesis (replication) occurs in S phase, forming sister chromatids." },
+  { part: "B", q: "20. In which stage of mitosis do centromeres split and chromatids move to opposite poles?", opts: ["Prophase", "Prometaphase", "Metaphase", "Anaphase"], ans: 3, exp: "During Anaphase, spindle fibres pull separated chromatids to opposite poles." },
+  { part: "B", q: "21. How does cytokinesis occur in a plant cell?", opts: ["Cleavage furrow", "Golgi vesicles fuse to build a cell plate", "Bacterial septum", "Cell wall dissolves"], ans: 1, exp: "Plant cells form a cell plate from Golgi vesicles across the equator." },
+  { part: "B", q: "22. Which enzymes dismantle proteins and DNA during apoptosis?", opts: ["Amylases", "DNA polymerases", "Caspases", "Aquaporins"], ans: 2, exp: "Caspases execute controlled cellular dismantling during apoptosis." },
+  { part: "B", q: "23. How does apoptosis differ from necrosis?", opts: ["Apoptosis causes severe inflammation", "Necrosis forms apoptotic bodies", "Apoptosis keeps the membrane intact in apoptotic bodies with no inflammation", "Apoptosis only follows burns"], ans: 2, exp: "Phagocytes clear sealed apoptotic bodies cleanly without spilling inflammatory contents." },
+  { part: "B", q: "24. What is the role of the p53 gene ('guardian of the genome')?", opts: ["Accelerates division nonstop", "Halts G1 for DNA repair or triggers apoptosis if damage is severe", "Builds spindle fibres", "Makes iPSCs"], ans: 1, exp: "p53 is a tumour suppressor gene that prevents damaged cells from dividing." },
+  { part: "B", q: "25. Which stem cell type is PLURIPOTENT (any body cell, NOT placenta)?", opts: ["Zygote", "Inner cell mass of a blastocyst (ESCs)", "Bone marrow stem cell", "Unipotent muscle cell"], ans: 1, exp: "ESCs and iPSCs are pluripotent; zygotes are totipotent; bone marrow cells are multipotent." }
+];
+
+const KEY = "sandy_vce_bio_u1aos1_v2";
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+if (!state.done) state.done = {};
+if (!state.sc) state.sc = {};
+if (!state.vid) state.vid = {};
+if (!state.quiz) state.quiz = {};
+if (!state.pptx) state.pptx = {};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+let mode = "all";
+let quizFilter = "all";
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(state));
+  updateProg();
+}
+
+function updateProg() {
+  const d = Object.values(state.done).filter(Boolean).length;
+  const v = Object.values(state.vid).filter(Boolean).length;
+  const q = Object.keys(state.quiz).length;
+  const total = LESSONS.length + Object.keys(VIDEOS).length + QUIZ_QUESTIONS.length;
+  const pct = Math.round(((d + v + q) / total) * 100);
+  $("#progPct").textContent = pct + "%";
+  $("#progFill").style.width = pct + "%";
+}
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#navChips .chip[data-mode]").forEach(c => {
+    c.setAttribute("aria-pressed", c.dataset.mode === m ? "true" : "false");
+  });
+  if (m === "labs") { location.hash = "labs"; }
+  else if (m === "quiz") { location.hash = "quiz"; }
+  else {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    route();
+  }
+}
+
+document.querySelectorAll("#navChips .chip[data-mode]").forEach(b => {
+  b.onclick = () => setMode(b.dataset.mode);
+});
+$("#pptxBtn").onclick = () => openLinksModal();
+$("#q").addEventListener("input", () => {
+  if (location.hash && !location.hash.startsWith("#lesson-")) setMode("all");
+  else if (location.hash) { history.replaceState(null, "", location.pathname + location.search); route(); }
+  else drawHome();
+});
+
+function hay(l) { return JSON.stringify(l).toLowerCase(); }
+
+function drawHome() {
+  const q = $("#q").value.trim().toLowerCase();
+  let html = "";
+  for (const part of ["A", "B"]) {
+    if (mode === "partA" && part !== "A") continue;
+    if (mode === "partB" && part !== "B") continue;
+    const list = LESSONS.filter(l => {
+      if (l.part !== part) return false;
+      if (mode === "prac" && !l.prac) return false;
+      if (q && !hay(l).includes(q)) return false;
+      return true;
+    });
+    if (!list.length) continue;
+    const sub = part === "A" ? "Cellular structure, organelles & plasma membrane (L1–10)" : "Cell cycle, apoptosis, cancer & stem cells (L11–18)";
+    html += `<div class="week"><h2>Part ${part}<span>${sub}</span></h2><div class="grid">`;
+    html += list.map(l => {
+      const done = !!state.done[l.id];
+      return `
+        <a class="card" href="#lesson-${l.num}">
+          <div class="card-top">
+            <span class="num">${l.num}</span>
+            ${done ? '<span class="done-pill">✓ Done</span>' : ''}
+          </div>
+          <h3>${esc(l.title)}</h3>
+          <p>${esc(l.li)}</p>
+          <div class="meta">
+            <span class="tag">${l.dur}</span>
+            ${l.prac ? '<span class="tag prac">🧪 Prac / Case</span>' : ''}
+            <span class="tag">🎬 Video</span>
+          </div>
+        </a>`;
+    }).join("");
+    html += `</div></div>`;
+  }
+  $("#home").innerHTML = html || '<p class="empty">No lessons match that search.</p>';
+}
+
+const playIcon = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+
+function drawLesson(numStr) {
+  const i = LESSONS.findIndex(l => l.num === numStr);
+  if (i < 0) { location.hash = ""; return; }
+  const l = LESSONS[i];
+  const done = !!state.done[l.id];
+  const v = VIDEOS[l.vid];
+  const vWatched = !!state.vid[l.vid];
+  const pptxUrl = state.pptx[l.deck] || "";
+
+  const scHtml = l.sc.map((text, idx) => {
+    const chk = state.sc[`${l.id}_${idx}`] ? "checked" : "";
+    return `<li><label><input type="checkbox" ${chk} onchange="toggleSC(${l.id},${idx})"><span>${esc(text)}</span></label></li>`;
+  }).join("");
+
+  const cHtml = l.concepts.map(c => `
+    <div class="cblock">
+      <h4>${esc(c.h)}</h4>
+      <ul>${c.b.map(x => `<li>${x}</li>`).join("")}</ul>
+    </div>
+  `).join("");
+
+  const vQs = v.q.map((p, idx) => `<li>${idx + 1}. ${esc(p[0])}<details><summary>Check your answer</summary>${esc(p[1])}</details></li>`).join("");
+
+  const webHtml = l.web.map(w => {
+    const isInternal = w.u.startsWith("#");
+    return `<a class="site" href="${esc(w.u)}" ${isInternal ? "" : 'target="_blank" rel="noopener"'}><div><span>${esc(w.src)}</span><h4>${esc(w.t)}</h4><p>${esc(w.d)}</p></div></a>`;
+  }).join("");
+
+  $("#lesson").innerHTML = `
+    <button class="back" onclick="goHome()">← All lessons</button>
+    <div class="lhead">
+      <div class="lhead-left">
+        <span class="num">${l.num}</span>
+        <div>
+          <p class="kick" style="margin:0">Part ${l.part} · ${l.dur}${l.prac ? " · 🧪 Practical / Case Study" : ""}</p>
+          <h2>${esc(l.title)}</h2>
+        </div>
+      </div>
+      <button class="btn ${done ? "" : "ghost"}" onclick="toggleDone(${l.id})">${done ? "✓ Lesson Completed" : "○ Mark Complete"}</button>
+    </div>
+    <p class="lb"><strong>Study Design:</strong> ${esc(l.sd)}</p>
+
+    <div class="deck-bar">
+      <span style="font-size:14px;font-weight:600">📊 Class Slides:</span>
+      <span class="deck-code">${esc(l.deck)}</span>
+      ${pptxUrl
+        ? `<a class="btn" href="${esc(pptxUrl)}" target="_blank" rel="noopener">⬇ Open Slides</a>`
+        : `<button class="mini-btn" onclick="openLinksModal()">+ Attach PPTX Link</button>`}
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="box">
+          <h3>🎯 Learning Intention &amp; Success Criteria</h3>
+          <p style="margin:0 0 12px;font-weight:600;font-size:15px">${esc(l.li)}</p>
+          <ul class="sc-list">${scHtml}</ul>
+        </div>
+
+        <div class="box">
+          <h3>🧬 Core Biology Notes</h3>
+          <div class="cgrid">${cHtml}</div>
+        </div>
+
+        <div class="box">
+          <h3>✍️ Classroom Activities &amp; Solutions</h3>
+          <ul style="margin:0;padding-left:18px;font-size:14.5px;color:var(--soft)">
+            ${l.activities.map(a => `<li style="margin-bottom:4px">${a}</li>`).join("")}
+          </ul>
+          <details class="sol">
+            <summary>🖊️ Check &amp; Correct in Green Pen (Model Answers)</summary>
+            <ul>${l.sols.map(s => `<li>${s}</li>`).join("")}</ul>
+          </details>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 10px;font-size:20px">🎬 Video</h3>
+        <div class="vid">
+          <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">
+            <span class="play">${playIcon}</span>
+            <span><h4>${esc(v.t)}</h4><small>${esc(v.ch)}</small></span>
+          </a>
+          <ul class="qs">${vQs}</ul>
+          <div style="margin-top:10px">
+            <button class="mini-btn ${vWatched ? "ok" : ""}" onclick="toggleVid('${l.vid}')">${vWatched ? "✓ Video Watched" : "Mark Video Watched"}</button>
+          </div>
+        </div>
+
+        ${webHtml ? `<h3 style="margin:18px 0 10px;font-size:20px">🔬 Labs &amp; Websites</h3>${webHtml}` : ""}
+
+        <p class="note"><strong>📖 Homework:</strong> ${esc(l.hw)}</p>
+      </div>
+    </div>
+
+    <div class="pn">
+      ${i > 0 ? `<button onclick="location.hash='lesson-${LESSONS[i-1].num}'">← Lesson ${LESSONS[i-1].num}</button>` : '<span></span>'}
+      ${i < LESSONS.length - 1 ? `<button onclick="location.hash='lesson-${LESSONS[i+1].num}'">Lesson ${LESSONS[i+1].num} →</button>` : ''}
+    </div>
+  `;
+}
+
+function goHome() {
+  history.replaceState(null, "", location.pathname + location.search);
+  setMode("all");
+}
+function toggleDone(id) { state.done[id] = !state.done[id]; save(); drawLesson(LESSONS.find(x => x.id === id).num); }
+function toggleSC(lid, idx) { const k = `${lid}_${idx}`; state.sc[k] = !state.sc[k]; save(); }
+function toggleVid(vid) { state.vid[vid] = !state.vid[vid]; save(); route(); }
+
+// Render Labs
+function buildLabs() {
+  $("#labs").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+      <div><h2 style="margin:0">🔬 Interactive Biology Labs (7)</h2><p style="margin:4px 0 0;color:var(--soft);font-size:14.5px">Hands-on simulators, sorters &amp; calculators for Unit 1 AOS 1.</p></div>
+      <button class="back" onclick="goHome()">← All lessons</button>
+    </div>
+    <div class="labs-grid">
+      <div class="lab-card">
+        <h3>📐 1. SA:V Cube Lab</h3>
+        <p class="lab-desc">Adjust cell side length to see how SA:V changes (Lesson 1).</p>
+        <div class="sim-row">
+          <label style="font-size:14px;font-weight:600">Side: <span id="cubeVal">2</span> cm</label>
+          <input type="range" min="1" max="10" value="2" oninput="updateCubeSim(this.value)" style="flex:1;accent-color:var(--gold)">
+        </div>
+        <div class="sim-out" id="cubeOut"></div>
+      </div>
+
+      <div class="lab-card">
+        <h3>💧 2. Osmosis &amp; Tonicity Simulator</h3>
+        <p class="lab-desc">Compare Animal RBC vs Plant Cell responses (Lesson 5).</p>
+        <div class="sim-row">
+          <button class="mini-btn" onclick="setTonicity('hypo')">Hypotonic</button>
+          <button class="mini-btn" onclick="setTonicity('iso')">Isotonic</button>
+          <button class="mini-btn" onclick="setTonicity('hyper')">Hypertonic</button>
+        </div>
+        <div class="sim-out" id="tonOut"></div>
+      </div>
+
+      <div class="lab-card">
+        <h3>🧬 3. Plasma Membrane Transport Sorter</h3>
+        <p class="lab-desc">Classify how each substance crosses the membrane (Lessons 3–6).</p>
+        <div id="sorterBox"></div>
+      </div>
+
+      <div class="lab-card">
+        <h3>🦠 4. Binary Fission &amp; Growth Lab</h3>
+        <p class="lab-desc">Calculate bacterial population using N = N₀ × 2ⁿ (Lesson 11).</p>
+        <div class="sim-row" style="font-size:13px">
+          <label>N₀: <input type="number" id="bacN0" value="1" min="1" style="width:60px;padding:4px" onchange="calcBac()"></label>
+          <label>Gen (min): <input type="number" id="bacG" value="20" min="1" style="width:60px;padding:4px" onchange="calcBac()"></label>
+          <label>Hours: <input type="number" id="bacH" value="3" min="0.5" step="0.5" style="width:60px;padding:4px" onchange="calcBac()"></label>
+        </div>
+        <div class="sim-out" id="bacOut" style="margin-bottom:10px"></div>
+        <div class="sim-row">
+          <button class="mini-btn" onclick="showPhase('lag')">Lag</button>
+          <button class="mini-btn" onclick="showPhase('log')">Log</button>
+          <button class="mini-btn" onclick="showPhase('stat')">Stationary</button>
+          <button class="mini-btn" onclick="showPhase('death')">Death</button>
+        </div>
+        <div class="sim-out" id="phaseOut">Click a growth curve phase above.</div>
+      </div>
+
+      <div class="lab-card">
+        <h3>🔬 5. Onion Root Tip Mitosis Calculator</h3>
+        <p class="lab-desc">Estimate phase lengths from ×400 counts in a 24 h cycle (Lesson 12).</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;font-size:13px">
+          <label>I: <input type="number" id="cI" value="180" min="0" style="width:100%;padding:4px" onchange="calcMit()"></label>
+          <label>P: <input type="number" id="cP" value="10" min="0" style="width:100%;padding:4px" onchange="calcMit()"></label>
+          <label>M: <input type="number" id="cM" value="5" min="0" style="width:100%;padding:4px" onchange="calcMit()"></label>
+          <label>A: <input type="number" id="cA" value="3" min="0" style="width:100%;padding:4px" onchange="calcMit()"></label>
+          <label>T: <input type="number" id="cT" value="2" min="0" style="width:100%;padding:4px" onchange="calcMit()"></label>
+        </div>
+        <div class="sim-out" id="mitOut"></div>
+      </div>
+
+      <div class="lab-card">
+        <h3>⚖️ 6. Stem Cell Potency &amp; Bioethics</h3>
+        <p class="lab-desc">Review potency hierarchy and VCE ethics terms (Lessons 17–18).</p>
+        <div class="sim-row">
+          <button class="mini-btn" onclick="showPot('toti')">Totipotent</button>
+          <button class="mini-btn" onclick="showPot('pluri')">Pluripotent</button>
+          <button class="mini-btn" onclick="showPot('multi')">Multipotent</button>
+          <button class="mini-btn" onclick="showPot('uni')">Unipotent</button>
+        </div>
+        <div class="sim-out" id="potOut" style="margin-bottom:10px"></div>
+        <div class="sim-row">
+          <button class="mini-btn" onclick="showEth('app')">3 Approaches</button>
+          <button class="mini-btn" onclick="showEth('con')">5 Concepts</button>
+          <button class="mini-btn" onclick="showEth('law')">Australian Law</button>
+        </div>
+        <div class="sim-out" id="ethOut">Select a bioethics button above.</div>
+      </div>
+
+      <div class="lab-card full">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div><h3 style="margin:0">🧩 7. 20-Term Vocabulary Match-Up</h3><p class="lab-desc" style="margin:0">Click a term on the left, then click its matching definition on the right.</p></div>
+          <button class="mini-btn" onclick="initVocab()">↻ Shuffle</button>
+        </div>
+        <div class="vocab-grid">
+          <div id="vTerms"></div>
+          <div id="vDefs"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  updateCubeSim(2); setTonicity('hypo'); renderSorter(); calcBac(); calcMit(); showPot('toti'); initVocab();
+}
+
+function updateCubeSim(s) {
+  s = Number(s); $("#cubeVal").textContent = s;
+  const sa = 6 * s * s, v = s * s * s, r = (sa / v).toFixed(2);
+  $("#cubeOut").innerHTML = `SA = <strong>${sa} cm²</strong> | Vol = <strong>${v} cm³</strong><br><strong style="color:var(--gold);font-size:17px">SA:V = ${r} : 1</strong><br><span style="font-size:13.5px;color:var(--soft)">${s <= 2 ? "High SA:V — rapid exchange across the membrane." : s <= 5 ? "Moderate SA:V — organelles needed for internal efficiency." : "Very low SA:V — diffusion is too slow to sustain an undivided cell."}</span>`;
+}
+function setTonicity(m) {
+  const map = {
+    hypo: "<strong>Hypotonic:</strong> Net water INTO cell.<br>• <strong>RBC:</strong> swells & bursts (<em>lysis</em>).<br>• <strong>Plant:</strong> swells against cell wall → <em>turgid</em>.",
+    iso: "<strong>Isotonic:</strong> Equal water movement both ways (zero net movement).<br>• <strong>RBC:</strong> normal shape.<br>• <strong>Plant:</strong> <em>flaccid</em>.",
+    hyper: "<strong>Hypertonic:</strong> Net water OUT of cell.<br>• <strong>RBC:</strong> shrinks (<em>crenated</em>).<br>• <strong>Plant:</strong> membrane pulls from wall → <em>plasmolysed</em>."
+  };
+  $("#tonOut").innerHTML = map[m];
+}
+function renderSorter() {
+  const opts = ["Simple diffusion", "Facilitated diffusion", "Osmosis", "Active transport", "Endocytosis", "Exocytosis"];
+  $("#sorterBox").innerHTML = SORTER_ITEMS.map((it, i) => `
+    <div class="sorter-row" id="sr-${i}">
+      <strong>${it.name}</strong>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">${opts.map(o => `<button class="mini-btn" onclick="chkSort(${i},'${o}',this)">${o}</button>`).join("")}</div>
+    </div>`).join("");
+}
+function chkSort(i, c, btn) {
+  const r = $(`#sr-${i}`);
+  r.querySelectorAll("button").forEach(b => b.classList.remove("ok", "bad"));
+  btn.classList.add(c === SORTER_ITEMS[i].ans ? "ok" : "bad");
+}
+function calcBac() {
+  const n0 = Math.max(1, +$("#bacN0").value || 1), g = Math.max(1, +$("#bacG").value || 20), h = Math.max(0, +$("#bacH").value || 0);
+  const gens = Math.floor((h * 60) / g), tot = n0 * Math.pow(2, gens);
+  $("#bacOut").innerHTML = `${gens} generations → <strong style="color:var(--gold)">${tot.toLocaleString()} cells</strong>`;
+}
+function showPhase(p) {
+  const m = { lag: "<strong>Lag:</strong> Adapting & making enzymes; minimal division.", log: "<strong>Log:</strong> Rapid exponential binary fission.", stat: "<strong>Stationary:</strong> Nutrients low; division rate = death rate.", death: "<strong>Death:</strong> Wastes build up; death rate > division rate." };
+  $("#phaseOut").innerHTML = m[p];
+}
+function calcMit() {
+  const counts = { Interphase: +$("#cI").value||0, Prophase: +$("#cP").value||0, Metaphase: +$("#cM").value||0, Anaphase: +$("#cA").value||0, Telophase: +$("#cT").value||0 };
+  const tot = Object.values(counts).reduce((a,b) => a+b, 0) || 1;
+  $("#mitOut").innerHTML = Object.entries(counts).map(([k,v]) => `<strong>${k}:</strong> ${Math.round((v/tot)*1440)} min`).join(" · ");
+}
+function showPot(t) {
+  const m = { toti: "<strong>Totipotent:</strong> Zygote/early embryo → all body cells + placenta.", pluri: "<strong>Pluripotent:</strong> ESCs & iPSCs → all body cells (no placenta).", multi: "<strong>Multipotent:</strong> Adult bone marrow/skin → related cell family.", uni: "<strong>Unipotent:</strong> Produces one specialised cell type." };
+  $("#potOut").innerHTML = m[t];
+}
+function showEth(k) {
+  const m = { app: "<strong>Approaches:</strong> Consequences-based, Duty/rule-based, Virtues-based.", con: "<strong>5 Concepts:</strong> Integrity, Justice, Beneficence, Non-maleficence, Respect.", law: "<strong>Australia:</strong> Excess IVF embryo research requires a licence; reproductive cloning & embryo payment are illegal." };
+  $("#ethOut").innerHTML = m[k];
+}
+let selTerm = null, matched = new Set();
+function initVocab() {
+  selTerm = null; matched = new Set();
+  const ts = VOCAB_PAIRS.map((p,i) => ({i, t:p.term})).sort(() => Math.random()-0.5);
+  const ds = VOCAB_PAIRS.map((p,i) => ({i, d:p.def})).sort(() => Math.random()-0.5);
+  $("#vTerms").innerHTML = ts.map(x => `<button class="vocab-btn" id="vt-${x.i}" onclick="pickT(${x.i})"><strong>${x.t}</strong></button>`).join("");
+  $("#vDefs").innerHTML = ds.map(x => `<button class="vocab-btn" id="vd-${x.i}" onclick="pickD(${x.i})">${x.d}</button>`).join("");
+}
+function pickT(i) { if (matched.has(i)) return; document.querySelectorAll("#vTerms .vocab-btn").forEach(b => b.classList.remove("selected")); selTerm = i; $(`#vt-${i}`).classList.add("selected"); }
+function pickD(i) {
+  if (selTerm === null || matched.has(i)) return;
+  if (selTerm === i) { matched.add(i); $(`#vt-${i}`).classList.remove("selected"); $(`#vt-${i}`).classList.add("matched"); $(`#vd-${i}`).classList.add("matched"); selTerm = null; }
+  else { const b = $(`#vd-${i}`); b.style.borderColor = "var(--bad)"; setTimeout(() => { if (!b.classList.contains("matched")) b.style.borderColor = ""; }, 400); }
+}
+
+// Quiz View
+function drawQuiz() {
+  let score = 0;
+  QUIZ_QUESTIONS.forEach((q, idx) => { if (state.quiz[idx] === q.ans) score++; });
+  const list = QUIZ_QUESTIONS.map((q, idx) => ({ ...q, idx })).filter(x => quizFilter === "all" || x.part === quizFilter);
+
+  $("#quizview").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+      <div><h2 style="margin:0">✅ AOS 1 Practice Quiz (25 Qs)</h2><p style="margin:4px 0 0;color:var(--soft);font-size:14.5px">Score: <strong style="color:var(--gold)">${score} / ${QUIZ_QUESTIONS.length}</strong></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="mini-btn ${quizFilter==='all'?'ok':''}" onclick="quizFilter='all';drawQuiz()">All (25)</button>
+        <button class="mini-btn ${quizFilter==='A'?'ok':''}" onclick="quizFilter='A';drawQuiz()">Part A (15)</button>
+        <button class="mini-btn ${quizFilter==='B'?'ok':''}" onclick="quizFilter='B';drawQuiz()">Part B (10)</button>
+        <button class="mini-btn" onclick="state.quiz={};save();drawQuiz()">↻ Reset</button>
+        <button class="back" onclick="goHome()">← All lessons</button>
+      </div>
+    </div>
+    ${list.map(it => {
+      const ch = state.quiz[it.idx], ansd = ch !== undefined;
+      return `
+        <div class="quiz-q">
+          <span class="tag">Part ${it.part}</span>
+          <h4>${esc(it.q)}</h4>
+          ${it.opts.map((o, oi) => {
+            let cls = "qopt";
+            if (ansd) { if (oi === it.ans) cls += " chosen-ok"; else if (oi === ch) cls += " chosen-bad"; }
+            return `<button class="${cls}" ${ansd ? "disabled" : ""} onclick="ansQuiz(${it.idx},${oi})">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`;
+          }).join("")}
+          ${ansd ? `<div class="qexp"><strong>Explanation:</strong> ${esc(it.exp)}</div>` : ""}
+        </div>`;
+    }).join("")}
+  `;
+}
+function ansQuiz(qi, oi) { state.quiz[qi] = oi; save(); drawQuiz(); }
+
+// Teacher PPTX Modal
+function openLinksModal() {
+  const decks = [...new Set(LESSONS.map(l => l.deck))];
+  $("#linksForm").innerHTML = decks.map(d => `<div class="link-row"><strong>${esc(d)}</strong><input type="url" data-deck="${esc(d)}" value="${esc(state.pptx[d]||"")}" placeholder="https://..."></div>`).join("");
+  $("#linksModal").classList.add("open");
+}
+function closeLinksModal() { $("#linksModal").classList.remove("open"); }
+function savePptxLinks() {
+  document.querySelectorAll("#linksForm input").forEach(inp => {
+    const v = inp.value.trim();
+    if (v) state.pptx[inp.dataset.deck] = v;
+    else delete state.pptx[inp.dataset.deck];
+  });
+  save(); closeLinksModal(); route();
+}
+
+// Router
+function route() {
+  const h = location.hash;
+  $("#home").hidden = true; $("#lesson").hidden = true; $("#labs").hidden = true; $("#quizview").hidden = true;
+  if (h === "#labs") {
+    $("#labs").hidden = false;
+    if (!$("#labs").innerHTML) buildLabs();
+    window.scrollTo(0, document.querySelector("main").offsetTop - 70);
+  } else if (h === "#quiz") {
+    $("#quizview").hidden = false;
+    drawQuiz();
+    window.scrollTo(0, document.querySelector("main").offsetTop - 70);
+  } else {
+    const m = h.match(/^#lesson-(\d\d)$/);
+    if (m) {
+      $("#lesson").hidden = false;
+      drawLesson(m[1]);
+      window.scrollTo(0, document.querySelector("main").offsetTop - 70);
+    } else {
+      $("#home").hidden = false;
+      drawHome();
+    }
+  }
+}
+
+addEventListener("hashchange", route);
+updateProg();
+route();
+
+// Spinning DNA Helix Animation
+const svg = $("#helix"), reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pairs = [["#ff5d8f","#27c4b4"],["#f2b632","#6ea8ff"]];
+function helix(ts) {
+  const w = svg.clientWidth, h = svg.clientHeight, N = 22, ph = (ts || 0) / 1600;
+  if (w && h) {
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    let rungs = "", a = "", b = "";
+    for (let i = 0; i <= N; i++) {
+      const y = 20 + i * (h - 40) / N, th = i * 0.55 + ph, s = Math.sin(th), c = Math.cos(th);
+      const x1 = w/2 + s * w * 0.28, x2 = w/2 - s * w * 0.28, p = pairs[i%2], f = i%3===0;
+      rungs += `<line x1="${x1}" y1="${y}" x2="${w/2}" y2="${y}" stroke="${f?p[1]:p[0]}" stroke-width="7" stroke-linecap="round" opacity="${.55+.45*Math.abs(c)}"/><line x1="${w/2}" y1="${y}" x2="${x2}" y2="${y}" stroke="${f?p[0]:p[1]}" stroke-width="7" stroke-linecap="round" opacity="${.55+.45*Math.abs(c)}"/>`;
+      a += `<circle cx="${x1}" cy="${y}" r="${6+3*c}" fill="#fff"/>`;
+      b += `<circle cx="${x2}" cy="${y}" r="${6-3*c}" fill="#f2b632"/>`;
+    }
+    svg.innerHTML = rungs + a + b;
+  }
+  if (!reduce) requestAnimationFrame(helix);
+}
+new ResizeObserver(() => { if (reduce) helix(0); }).observe(svg);
+helix(0);
+</script>
+</body>
+</html>
